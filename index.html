@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your daily spending with charts and transaction history." />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="app-header">
+    <h1><span class="icon">💰</span> Expense & Budget Visualizer</h1>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+      🌙 Dark Mode
+    </button>
+  </header>
+
+  <!-- ── Balance Card ───────────────────────────────────── -->
+  <section class="balance-card" aria-label="Total spending">
+    <span class="label">Total Spent</span>
+    <span class="amount" id="totalAmount">$0.00</span>
+    <div class="sub-info">
+      <span>🧾 <span id="balanceTxCount">0 transactions</span></span>
+      <span>🏆 <span id="balanceTopCat">No data yet</span></span>
+    </div>
+  </section>
+
+  <!-- ── Add Transaction Form ───────────────────────────── -->
+  <section class="card" aria-label="Add transaction">
+    <h2 class="card-title"><span class="icon">➕</span> Add Transaction</h2>
+    <form id="expenseForm" novalidate>
+      <div class="form-grid">
+
+        <!-- Item Name -->
+        <div class="form-group">
+          <label for="itemName">Item Name</label>
+          <input
+            type="text"
+            id="itemName"
+            placeholder="e.g. Lunch, Bus ticket…"
+            autocomplete="off"
+            maxlength="80"
+          />
+        </div>
+
+        <!-- Amount -->
+        <div class="form-group">
+          <label for="amount">Amount ($)</label>
+          <input
+            type="number"
+            id="amount"
+            placeholder="0.00"
+            min="0.01"
+            step="0.01"
+          />
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" aria-label="Select category"></select>
+        </div>
+
+        <!-- Custom Category -->
+        <div class="form-group">
+          <label for="customCatInput">Add Custom Category</label>
+          <div class="custom-category-row">
+            <input
+              type="text"
+              id="customCatInput"
+              placeholder="New category name…"
+              maxlength="30"
+              autocomplete="off"
+            />
+            <button type="button" class="btn-add-cat" id="addCatBtn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Error message -->
+        <div class="form-group full-width">
+          <span class="error-msg" id="formError" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-submit">Add Transaction</button>
+
+      </div>
+    </form>
+  </section>
+
+  <!-- ── Main Grid: List + Chart ────────────────────────── -->
+  <div class="main-grid">
+
+    <!-- Left: Transaction list / Monthly summary -->
+    <div>
+      <!-- Tab buttons -->
+      <div class="section-tabs" role="tablist" aria-label="View switcher">
+        <button class="tab-btn active" data-tab="transactions" role="tab" aria-selected="true">
+          🧾 Transactions
+        </button>
+        <button class="tab-btn" data-tab="monthly" role="tab" aria-selected="false">
+          📅 Monthly Summary
+        </button>
+      </div>
+
+      <!-- Transactions panel -->
+      <div id="transactionsPanel" role="tabpanel">
+        <div class="card" style="margin-bottom:0">
+          <div class="transaction-header">
+            <h2 class="card-title" style="margin-bottom:0">
+              <span class="icon">📋</span> History
+            </h2>
+            <span class="transaction-count" id="txCount">0 items</span>
+          </div>
+          <div class="transaction-list" id="transactionList" aria-label="Transaction list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly summary panel -->
+      <div id="monthlyPanel" role="tabpanel" style="display:none">
+        <div class="card" style="margin-bottom:0">
+          <h2 class="card-title">
+            <span class="icon">📅</span> Monthly Spending
+          </h2>
+          <div class="monthly-summary" id="monthlySummaryContent">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Pie Chart -->
+    <div>
+      <div class="card" style="margin-bottom:0">
+        <h2 class="card-title"><span class="icon">📊</span> Spending by Category</h2>
+        <div class="chart-wrapper">
+          <canvas id="spendingChart" aria-label="Spending distribution pie chart" role="img"></canvas>
+          <div class="chart-empty" id="chartEmpty">
+            <span class="empty-icon">📊</span>
+            Add transactions to see your spending breakdown.
+          </div>
+        </div>
+        <div class="chart-legend" id="chartLegend"></div>
+      </div>
+    </div>
+
+  </div><!-- /.main-grid -->
+
+</div><!-- /.app-wrapper -->
+
+<!-- Chart.js via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<!-- App script -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
